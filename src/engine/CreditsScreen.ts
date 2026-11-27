@@ -8,41 +8,37 @@ export class CreditsScreen {
   private totalHeight: number = 0;
   private onClose?: () => void;
 
-  /** Líneas de créditos resueltas en el idioma actual (sección "menus"/"system_messages") */
+  /** Líneas de créditos */
   private get lines() {
     const i = I18n.getInstance();
     return [
-      { text: 'PyCAPGE', style: 'title' },
-      { text: 'Python Classic Adventure Point-and-Click Game Engine', style: 'subtitle' },
+      { text: 'TyCAPGE', style: 'title' },
+      { text: 'Online Classic Adventure Point and Click Game Engine', style: 'subtitle' },
       { text: '', style: 'gap' },
-      { text: i.t('UI_CREDITS_DESIGN'), style: 'section' },
-      { text: 'Garba', style: 'name' },
-      { text: i.t('UI_CREDITS_ROLE'), style: 'role' },
+      { text: 'DESARROLLADO EN TYPESCRIPT', style: 'section' },
+      { text: 'Portado de PyCAPGE por Garba', style: 'name' },
+      { text: 'www.eduardogarbayo.com', style: 'role' },
+      { text: '', style: 'gap' },
+      { text: 'APOYO TÉCNICO', style: 'section' },
+      { text: 'Incubadora de proyectos', style: 'name' },
+      { text: 'www.zainder.com', style: 'role' },
+      { text: '', style: 'gap' },
+      { text: 'COLABORACIÓN EN LOS GRÁFICOS', style: 'section' },
+      { text: 'www.riojawebs.com', style: 'name' },
       { text: '', style: 'gap' },
       { text: i.t('UI_CREDITS_WEB'), style: 'section' },
       { text: 'TypeScript + HTML5 Canvas 2D', style: 'name' },
       { text: 'Vite · Tailwind CSS · Howler.js', style: 'role' },
       { text: '', style: 'gap' },
-      { text: i.t('UI_CREDITS_ENGINE'), style: 'section' },
-      { text: 'Pathfinding A* (Euclidean)', style: 'name' },
-      { text: 'Walkmask Pixel-perfect · Parallax · Dark Room', style: 'role' },
-      { text: 'Crafting System · Dialogue Tree · Cutscenes', style: 'role' },
-      { text: 'Save/Load · IndexedDB · Export .json', style: 'role' },
-      { text: '', style: 'gap' },
-      { text: i.t('UI_CREDITS_CHARS'), style: 'section' },
-      { text: 'Gilo · Bart · Garba', style: 'name' },
-      { text: '', style: 'gap' },
-      { text: i.t('UI_CREDITS_TECH'), style: 'section' },
-      { text: 'Python 3.8+ · Pygame (Motor original)', style: 'name' },
-      { text: 'Escenas SCUMM · Verbos · Inventario', style: 'role' },
-      { text: '', style: 'gap' },
-      { text: i.t('UI_CREDITS_TOOLS'), style: 'section' },
-      { text: 'VS Code · GitHub · Zenodo', style: 'name' },
-      { text: 'Vite · npm · PostCSS', style: 'role' },
+      { text: 'SPECIAL THANKS', style: 'section' },
+      { text: 'Python Community', style: 'role' },
+      { text: 'Pygame Developers', style: 'role' },
+      { text: 'LucasArts (For inspiration)', style: 'role' },
+      { text: 'Chir (Indy Java MAGE)', style: 'role' },
       { text: '', style: 'gap' },
       { text: i.t('UI_CREDITS_LICENSE'), style: 'section' },
       { text: 'GPLv3 · Open Source', style: 'name' },
-      { text: 'doi: 10.5281/zenodo.18183594', style: 'role' },
+      { text: '(CC) 2024-2026 - Garba, Spain', style: 'role' },
       { text: '', style: 'gap' },
       { text: '', style: 'gap' },
       { text: i.t('UI_CREDITS_THANKS'), style: 'title' },
@@ -77,8 +73,8 @@ export class CreditsScreen {
 
   public draw(ctx: CanvasRenderingContext2D) {
     if (!this.isActive) return;
-    const W = CONFIG.GAME_WIDTH;
-    const H = CONFIG.GAME_HEIGHT;
+    const W = ctx.canvas.width || CONFIG.GAME_WIDTH;
+    const H = ctx.canvas.height || CONFIG.GAME_HEIGHT;
 
     // Fondo negro total
     ctx.fillStyle = '#000000';

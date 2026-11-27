@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'ScummFont';
+  src: url('./assets/fonts/font.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Visibilidad según modo (desktop vs mobile) ────────────────────────── */
+.mode-desktop .mobile-only { display: none !important; }
+.mode-mobile  .desktop-only { display: none !important; }
+
+/* ── Estilos comunes ────────────────────────────────────────────────────── */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0c;
+  color: #d1d5db;
+  font-family: 'ScummFont', monospace, sans-serif;
+  user-select: none;
+  overflow: hidden;
+}
+
+canvas {
+  image-rendering: auto;
+  image-rendering: smooth;
+  -ms-interpolation-mode: bicubic;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #111116; }
+::-webkit-scrollbar-thumb { background: #3c3c4f; border-radius: 4px; }
+
+/* ── Modo Mobile ────────────────────────────────────────────────────────── */
+html.mode-mobile,
+.mode-mobile body {
+  width: 100dvw;
+  height: 100dvh;
+  background: #000;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.mode-mobile #game-main {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mode-mobile #game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: none; /* oculto hasta pulsar splash */
+}
+
+.mode-mobile #game-canvas,
+.mode-mobile #ui-canvas {
+  display: block;
+  touch-action: none;
+}
+
+.mode-mobile #ui-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Splash "Toca para jugar" */
+.mode-mobile #splash {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  cursor: pointer;
+  z-index: 999;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode-mobile #splash .title {
+  color: #ffcc00;
+  font-family: ScummFont, monospace;
+  font-size: clamp(28px, 8vw, 52px);
+  font-weight: bold;
+  text-shadow: 0 0 20px rgba(255,200,0,0.4);
+}
+.mode-mobile #splash .subtitle {
+  color: #8899cc;
+  font-family: ScummFont, monospace;
+  font-size: clamp(12px, 3vw, 18px);
+}
+.mode-mobile #splash .tap-hint {
+  color: #00ff00;
+  font-family: ScummFont, monospace;
+  font-size: clamp(14px, 4vw, 22px);
+  animation: blink 1.2s ease-in-out infinite;
+  margin-top: 12px;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* Overlay de giro (portrait) */
+.mode-mobile #rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 1000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: monospace;
+  font-size: 18px;
+  text-align: center;
+  gap: 20px;
+}
+.mode-mobile .rotate-icon {
+  font-size: 60px;
+  animation: spin 2s ease-in-out infinite;
+}
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(90deg); }
+  75%  { transform: rotate(90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (orientation: portrait) {
+  .mode-mobile #rotate-overlay  { display: flex; }
+  .mode-mobile #game-container  { display: none !important; }
+  .mode-mobile #splash          { display: none; }
+}

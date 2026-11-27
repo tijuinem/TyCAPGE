@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TyCapge - TypeScript Classic Adventure Game Engine</title>
+  <script>
+    (function () {
+      var ua = navigator.userAgent || navigator.vendor || window.opera || '';
+      var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua)
+                  || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024)
+                  || window.innerWidth < 768;
+      document.documentElement.classList.add(isMobile ? 'mode-mobile' : 'mode-desktop');
+    })();
+  </script>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="bg-neutral-950 text-neutral-200 min-h-screen flex flex-col justify-between select-none">
+
+  <!-- ═══ MOBILE ONLY: Overlay portrait + Splash fullscreen ═══ -->
+  <div id="rotate-overlay" class="mobile-only">
+    <div class="rotate-icon">📱</div>
+    <div>Gira el dispositivo<br>para jugar</div>
+  </div>
+
+  <div id="splash" class="mobile-only">
+    <div class="title">TyCapge</div>
+    <div class="subtitle">Classic Adventure Game Engine</div>
+    <div class="tap-hint">▶ Toca para jugar</div>
+  </div>
+
+  <!-- ═══ DESKTOP ONLY: Header Superior ═══ -->
+  <header class="desktop-only bg-neutral-900 border-b border-neutral-800 px-4 py-2 flex items-center justify-between shadow-md z-10">
+    <div class="flex items-center space-x-3">
+      <span class="text-amber-400 font-bold tracking-wider text-sm sm:text-base">TyCapge</span>
+      <span class="text-xs bg-amber-950 text-amber-300 border border-amber-700/50 px-2 py-0.5 rounded">TypeScript, Classic Adventures Game Engine</span>
+    </div>
+
+    <div class="flex items-center space-x-2 text-xs sm:text-sm">
+      <button id="btn-lang" class="bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 border border-neutral-700 px-2.5 py-1.5 rounded transition font-medium flex items-center space-x-1" title="Cambiar idioma / Change language" data-i18n-title="UI_LANG_TOOLTIP">
+        <span id="lang-icon">🌐 ES</span>
+      </button>
+      <button id="btn-menu" class="bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 border border-neutral-700 px-3 py-1.5 rounded transition font-medium flex items-center space-x-1">
+        <span data-i18n="UI_MENU_BTN">💾 Partidas (F2)</span>
+      </button>
+      <button id="btn-settings" class="bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 border border-neutral-700 px-3 py-1.5 rounded transition font-medium flex items-center space-x-1">
+        <span data-i18n="UI_SETTINGS_BTN">⚙️ Ajustes (F3)</span>
+      </button>
+      <button id="btn-help" class="bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 border border-neutral-700 px-3 py-1.5 rounded transition font-medium flex items-center space-x-1">
+        <span id="help-icon">❓ Ayuda (F1)</span>
+      </button>
+      <button id="btn-sound" class="bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 border border-neutral-700 px-3 py-1.5 rounded transition">
+        <span id="sound-icon">🔊 Sonido</span>
+      </button>
+      <button id="btn-fullscreen" class="bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 border border-neutral-700 px-3 py-1.5 rounded transition">
+        <span data-i18n="UI_FULLSCREEN">⛶ Pantalla Completa</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══ CONTENEDOR PRINCIPAL DEL JUEGO ═══ -->
+  <main id="game-main" class="flex-1 flex items-center justify-center overflow-hidden bg-black">
+    <div id="game-container" style="position: relative;">
+      <canvas id="game-canvas" class="block cursor-crosshair"></canvas>
+      <canvas id="ui-canvas" class="mobile-only"></canvas>
+    </div>
+  </main>
+
+  <!-- ═══ DESKTOP ONLY: Footer con Atajos ═══ -->
+  <footer class="desktop-only bg-neutral-900/90 border-t border-neutral-800 px-4 py-1.5 text-center text-xs text-neutral-400 flex flex-wrap justify-center gap-x-4">
+    <span data-i18n-html="UI_FOOT_LEFT">🖱️ <b>Clic Izq:</b> Caminar / Acción</span>
+    <span data-i18n-html="UI_FOOT_RIGHT">🖱️ <b>Clic Der:</b> Examinar / Cancelar</span>
+    <span data-i18n-html="UI_FOOT_DBL">⚡ <b>Doble Clic:</b> Correr / Salida Rápida</span>
+    <span data-i18n-html="UI_FOOT_F1">⌨️ <b>F1:</b> Ayuda en juego</span>
+    <span data-i18n-html="UI_FOOT_F2">⌨️ <b>F2:</b> Gestión de partidas</span>
+    <span data-i18n-html="UI_FOOT_F3">⌨️ <b>F3:</b> Configuraciones</span>
+    <span data-i18n-html="UI_FOOT_F4">⌨️ <b>F4:</b> Debug (exits / hotspots)</span>
+    <span data-i18n-html="UI_FOOT_ESC">⌨️ <b>ESC:</b> Cancelar / Saltar</span>
+  </footer>
+
+  <!-- ═══ DESKTOP ONLY: Modales HTML ═══ -->
+  <div id="save-load-modal" class="desktop-only fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-neutral-900 border-2 border-neutral-700 rounded-lg max-w-lg w-full p-5 shadow-2xl text-sm">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4">
+        <h2 class="text-lg font-bold text-amber-400">💾 <span data-i18n="UI_SAVE_TITLE">GESTIÓN DE PARTIDAS</span></h2>
+        <button id="btn-close-modal" class="text-neutral-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <div class="space-y-2 mb-5">
+        <div class="text-xs font-semibold text-neutral-400 uppercase tracking-wide mb-1" data-i18n="UI_SLOTS_BROWSER">Slots en Navegador (IndexedDB / Local):</div>
+        <div id="slots-container" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
+      <div class="border-t border-neutral-800 pt-3">
+        <div class="text-xs font-semibold text-neutral-400 uppercase tracking-wide mb-2" data-i18n="UI_SLOTS_FILE">Partidas en Archivo Físico (.json en tu PC):</div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <label class="flex-1 bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 border border-neutral-600 text-center py-2 px-3 rounded cursor-pointer transition text-xs font-medium text-amber-200">
+            📂 <span data-i18n="UI_LOAD_FILE">Cargar desde Archivo .json</span>
+            <input type="file" id="input-import-file" accept=".json" class="hidden" />
+          </label>
+          <button id="btn-export-active" class="flex-1 bg-amber-700 hover:bg-amber-600 active:bg-amber-500 border border-amber-500 text-neutral-100 py-2 px-3 rounded transition text-xs font-medium">
+            💾 <span data-i18n="UI_EXPORT_FILE">Exportar Partida a .json</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="desktop-only fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-neutral-900 border-2 border-neutral-700 rounded-lg max-w-lg w-full p-5 shadow-2xl text-sm">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4">
+        <h2 class="text-lg font-bold text-sky-400">⚙️ <span data-i18n="UI_SETTINGS_TITLE">CONFIGURACIONES</span></h2>
+        <button id="btn-close-settings" class="text-neutral-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <div class="pt-1">
+        <div class="text-xs font-semibold text-neutral-400 uppercase tracking-wide mb-2" data-i18n="UI_GAME_OPTIONS">⚙️ Opciones de Juego:</div>
+        <div class="flex flex-col gap-2 text-xs">
+          <div class="flex items-center justify-between bg-neutral-800/60 rounded px-3 py-2">
+            <span class="text-neutral-300">💬 <span data-i18n="UI_NARR_STYLE">Estilo de narración</span></span>
+            <div class="flex gap-1">
+              <button id="narr-lucas"  class="px-2 py-0.5 rounded border text-[11px]">LUCAS</button>
+              <button id="narr-sierra" class="px-2 py-0.5 rounded border text-[11px]">SIERRA</button>
+              <button id="narr-sub"    class="px-2 py-0.5 rounded border text-[11px]">SUBTITLE</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between bg-neutral-800/60 rounded px-3 py-2">
+            <span class="text-neutral-300">🖱️ <span data-i18n="UI_CURSOR_STYLE">Estilo de cursor</span></span>
+            <div class="flex gap-1">
+              <button id="cur-modern"  class="px-2 py-0.5 rounded border text-[11px]">MODERN</button>
+              <button id="cur-classic" class="px-2 py-0.5 rounded border text-[11px]">CLASSIC</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between bg-neutral-800/60 rounded px-3 py-2">
+            <span class="text-neutral-300">📏 <span data-i18n="UI_TEXT_SIZE">Tamaño de texto</span></span>
+            <div class="flex gap-1">
+              <button id="text-small"  class="px-2 py-0.5 rounded border text-[11px]" data-i18n="UI_SIZE_SMALL">PEQUEÑO</button>
+              <button id="text-medium" class="px-2 py-0.5 rounded border text-[11px]" data-i18n="UI_SIZE_MEDIUM">MEDIO</button>
+              <button id="text-large"  class="px-2 py-0.5 rounded border text-[11px]" data-i18n="UI_SIZE_LARGE">GRANDE</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between bg-neutral-800/60 rounded px-3 py-2">
+            <span class="text-neutral-300">⚡ <span data-i18n="UI_TEXT_SPEED">Velocidad de texto</span></span>
+            <div class="flex gap-1">
+              <button id="speed-slow"    class="px-2 py-0.5 rounded border text-[11px]" data-i18n="UI_SPEED_SLOW">LENTO</button>
+              <button id="speed-normal"  class="px-2 py-0.5 rounded border text-[11px]" data-i18n="UI_SPEED_NORMAL">NORMAL</button>
+              <button id="speed-fast"    class="px-2 py-0.5 rounded border text-[11px]" data-i18n="UI_SPEED_FAST">RÁPIDO</button>
+              <button id="speed-instant" class="px-2 py-0.5 rounded border text-[11px]" data-i18n="UI_SPEED_INSTANT">INSTANTE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lang-modal" class="desktop-only fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-neutral-900 border-2 border-neutral-700 rounded-lg max-w-2xl w-full p-5 shadow-2xl text-sm flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3 mb-3">
+        <h2 class="text-lg font-bold text-emerald-400" data-i18n="UI_LANG_TITLE">🌐 IDIOMA / LANGUAGE</h2>
+        <button id="btn-close-lang" class="text-neutral-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <input id="lang-search" type="text" placeholder="🔍 Buscar idioma / Search language..." data-i18n-placeholder="UI_LANG_SEARCH"
+        class="w-full mb-3 bg-neutral-800 border border-neutral-700 rounded px-3 py-2 text-xs text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-emerald-500" />
+      <div id="lang-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+

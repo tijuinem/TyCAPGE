@@ -392,22 +392,38 @@ function setupSplashAndFullscreen(onDone: () => void, onResize: () => void) {
 
   let wantsFullscreen = true;
   const tryReenterFullscreen = () => {
-    if (!wantsFullscreen || splash.style.display !== 'none' || document.fullscreenElement) return;
+    const isFs = !!(document.fullscreenElement || (document as any).webkitFullscreenElement);
+    if (!wantsFullscreen || splash.style.display !== 'none' || isFs) return;
     const el  = document.documentElement as any;
-    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    const afterFs = () => {
+      const so = (screen as any).orientation;
+      if (so && so.lock) so.lock('landscape').catch(() => {});
+      setTimeout(onResize, 120);
+    };
     if (req) {
       try {
         const res = req === el.requestFullscreen ? req.call(el, { navigationUI: 'hide' }) : req.call(el);
-        if (res && typeof res.then === 'function') res.catch(() => {});
+        if (res && typeof res.then === 'function') res.then(afterFs).catch(() => {});
+        else afterFs();
       } catch {}
     }
-    setTimeout(onResize, 120);
   };
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') setTimeout(tryReenterFullscreen, 150);
+    if (document.visibilityState === 'visible') {
+      tryReenterFullscreen();
+      setTimeout(tryReenterFullscreen, 150);
+    }
   });
-  window.addEventListener('focus', () => setTimeout(tryReenterFullscreen, 150));
+  window.addEventListener('focus', () => {
+    tryReenterFullscreen();
+    setTimeout(tryReenterFullscreen, 150);
+  });
+  // Los navegadores móviles bloquean requestFullscreen fuera de un gesto del usuario;
+  // al volver del protector de pantalla, el primer toque restaura la pantalla completa al instante.
+  document.addEventListener('touchend', tryReenterFullscreen, { capture: true, passive: true });
+  document.addEventListener('click', tryReenterFullscreen, { capture: true, passive: true });
 }
 
 function setupTouchInput(game: Game, uiCanvas: HTMLCanvasElement) {

@@ -12,6 +12,10 @@
 [![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Build](https://img.shields.io/github/actions/workflow/status/tijuinem/TyCAPGE/build.yml?style=flat-square&label=Build)](.github/workflows/build.yml)
 
+### 🌍 Official Online Version
+**▶ [https://zainder.com/proyectos/tycapge/](https://zainder.com/proyectos/tycapge/)**  
+*Play the latest build directly in your browser — no install required*
+
 <br>
 
 <table>
@@ -27,6 +31,15 @@
 ---
 
 ## 🇺🇸 English
+
+### 📖 Documentation & Guides
+
+| Document | Description |
+|---|---|
+| [📄 User Manual (PDF, EN)](docs/TyCAPGE-eng.pdf) | Full engine manual in English: scenes, hotspots, verbs, characters, crafting, map and engine reference. |
+| [📄 Manual de Usuario (PDF, ES)](docs/TyCAPGE-esp.pdf) | Manual completo del motor en español: escenas, hotspots, verbos, personajes, crafting, mapa y referencia del motor. |
+| [🤖 AI Prompt Guide (EN)](docs/prompt-to-create-your-own-adventure-ENG.md) | Step-by-step guide with example prompts for generating a complete playable adventure using an AI assistant. |
+| [🤖 Guía de Prompt con IA (ES)](docs/prompt-crea-tu-propia-aventura-grafica-ESP.md) | Guía paso a paso con prompts de ejemplo para generar una aventura gráfica completa usando un asistente de IA. |
 
 ### Summary
 
@@ -104,6 +117,19 @@ To deploy online, upload the contents of `dist/` to any static hosting (GitHub P
 ## 🇪🇸 Español
 
 [⬆️ Back to top / Volver arriba](#tycapge)
+
+### 📖 Documentación y Guías
+
+| Documento | Descripción |
+|---|---|
+| [📄 Manual de Usuario (PDF, ES)](docs/TyCAPGE-esp.pdf) | Manual completo del motor en español: escenas, hotspots, verbos, personajes, crafting, mapa y referencia del motor. |
+| [📄 User Manual (PDF, EN)](docs/TyCAPGE-eng.pdf) | Full engine manual in English: scenes, hotspots, verbs, characters, crafting, map and engine reference. |
+| [🤖 Guía de Prompt con IA (ES)](docs/prompt-crea-tu-propia-aventura-grafica-ESP.md) | Guía paso a paso con prompts de ejemplo para generar una aventura gráfica completa usando un asistente de IA. |
+| [🤖 AI Prompt Guide (EN)](docs/prompt-to-create-your-own-adventure-ENG.md) | Step-by-step guide with example prompts for generating a complete playable adventure using an AI assistant. |
+
+### 🌍 Versión Online Oficial
+**▶ [https://zainder.com/proyectos/tycapge/](https://zainder.com/proyectos/tycapge/)**  
+*Juega la última versión directamente en tu navegador — sin instalación*
 
 ### Resumen
 
